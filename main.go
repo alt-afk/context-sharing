@@ -353,7 +353,7 @@ func authMiddleware(next http.Handler) http.Handler {
 		if token == "" {
 			log.Fatal("AUTH_TOKEN environment variable is not set")
 		}
-		want := "Bearer " + token
+		want := token
 		if got != want {
 			w.Header().Set("WWW-Authenticate", `Bearer realm="mcp-context"`)
 			http.Error(w, "unauthorized", http.StatusUnauthorized)
