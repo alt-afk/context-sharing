@@ -346,7 +346,9 @@ func authMiddleware(next http.Handler) http.Handler {
 			return
 		}
 
-		got := strings.TrimSpace(r.Header.Get("Authorization"))
+		got := r.URL.Query().Get("token")
+
+		// got := strings.TrimSpace(r.Header.Get("Authorization"))
 		token := os.Getenv("AUTH_TOKEN")
 		if token == "" {
 			log.Fatal("AUTH_TOKEN environment variable is not set")
